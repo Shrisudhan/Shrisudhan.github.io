@@ -1,7 +1,12 @@
 // Shared publication cards for the homepage and complete publication list.
-function renderPublications(pubs, { highlight = true } = {}) {
+function renderPublications(pubs, { highlight = true, groupByYear = false } = {}) {
     const container = document.getElementById('publications-container');
-    container.innerHTML = pubs.map(pub => {
+    const orderedPubs = groupByYear ? [...pubs].sort((a, b) => Number(b.year) - Number(a.year)) : pubs;
+    let previousYear = null;
+    container.innerHTML = orderedPubs.map(pub => {
+        const yearHeading = groupByYear && pub.year !== previousYear
+            ? `<h2 class="publication-year" id="year-${pub.year}">${pub.year}</h2>` : '';
+        previousYear = pub.year;
         const links = pub.links || [];
         const mediaHTML = pub.media && pub.media.src ? (pub.media.type === 'video'
             ? `<video src="${pub.media.src}" autoplay muted loop playsinline></video>`
@@ -25,6 +30,7 @@ function renderPublications(pubs, { highlight = true } = {}) {
                 <pre>${pub.bibtex}</pre>
             </details>` : '';
         return `
+            ${yearHeading}
             <div id="${pub.id}" class="publication ${highlight && pub.highlightOnIndex ? 'highlighted-publication' : ''}">
                 ${mediaHTML}
                 <div class="pub-info">

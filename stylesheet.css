@@ -1,4 +1,20 @@
 /* Shared publication cards */
+.publication-year {
+  margin: 2.5rem 0 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #ddd;
+  color: #888;
+  font-size: 2rem;
+  font-weight: 400;
+  text-align: right;
+  scroll-margin-top: 90px;
+}
+
+body.dark-mode .publication-year {
+  color: #aaa;
+  border-bottom-color: #3c4043;
+}
+
 .pub-media-placeholder {
   width: 200px;
   aspect-ratio: 16 / 9;

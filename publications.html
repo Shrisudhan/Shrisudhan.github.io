@@ -43,7 +43,7 @@
     <script src="data/publications.js"></script>
     <script src="scripts/render-publications.js"></script>
     <script>
-        renderPublications(publicationsData);
+        renderPublications(publicationsData, { groupByYear: true });
         document.getElementById('theme-toggle').addEventListener('click', () => {
             document.body.classList.toggle('dark-mode');
             localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
