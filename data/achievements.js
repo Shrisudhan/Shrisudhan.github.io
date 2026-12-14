@@ -13,7 +13,7 @@ const achievementsData = [
     },
     {
         "year": "2025",
-        "content": "<span class=\"highlight-bold\">Fellowship</span>, RBC Borealis Fellowship, 2025",
+        "content": "<span class=\"highlight-bold\">Fellowship</span>, RBC Borealis Fellowship, 2025 <span class=\"pub-badge\"><i class=\"fa-solid fa-star\"></i> Top 10 in Canada</span>",
         "location": "Canada",
         "selected": true
     },
@@ -31,7 +31,7 @@ const achievementsData = [
     },
     {
         "year": "2021",
-        "content": "<span class=\"highlight-bold\">Fellowship</span>, Qualcomm Innovation Fellowship, 2021-22",
+        "content": "<span class=\"highlight-bold\">Fellowship</span>, Qualcomm Innovation Fellowship, 2021-22 <span class=\"pub-badge\"><i class=\"fa-solid fa-star\"></i> Top 10 in India</span>",
         "location": "India",
         "selected": true
     },

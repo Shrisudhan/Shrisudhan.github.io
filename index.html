@@ -61,37 +61,6 @@
             }
         }
 
-        /* Publication Hover Effects */
-        .publication {
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 2rem !important;
-        }
-
-        .publication:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            background-color: rgba(0, 0, 0, 0.01);
-        }
-
-        body.dark-mode .publication:hover {
-            background-color: rgba(255, 255, 255, 0.02);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        .pub-abstract {
-            font-size: 0.9rem;
-            color: #666;
-            margin: 6px 0;
-            line-height: 1.4;
-            font-style: italic;
-        }
-
-        body.dark-mode .pub-abstract {
-            color: #aaa;
-        }
-
         /* Scroll-Spy Active Links */
         .nav-links a.active {
             color: #ffcc00 !important;
@@ -119,10 +88,7 @@
             <div class="logo">Shri</div>
             <nav>
                 <ul class="nav-links">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#publications">Publications</a></li>
-                    <li><a href="#talks">Talks</a></li>
-                    <li><a href="cv.html">CV</a></li>
+                    <li><a href="publications.html" target="_blank" rel="noopener">Publications</a></li>
                 </ul>
             </nav>
             <div class="nav-icons">
@@ -160,18 +126,19 @@
                         I am currently a Ph.D. student in <a href="https://www.sfu.ca/computing.html">GRuVi Lab</a>,
                         Simon Fraser University, co-advised by <a href="https://theialab.ca">Prof. Andrea
                             Tagliasacchi</a> and <a href="https://www.cs.ubc.ca/~kmyi/">Prof.Kwang Moo Yi</a>.
-                        Before my PhD, I was a student at Indian Institute of Information Technology Madras, where I
-                        worked with <a href="https://www.ee.iitm.ac.in/kmitra/">Prof. Kaushik Mitra</a> in <a
-                            href="https://www.ee.iitm.ac.in/comp_photolab/">Computational Imaging Lab</a>.
+                        I am also a Research Scientist Intern at <a href="https://wayve.ai/labs/">Wayve Labs</a>,
+                        where I currently work on training video models and foundational models as pre-training tasks
+                        for novel view synthesis applications.
                         I have also had the pleasure of working with <a
                             href="https://www.linkedin.com/in/anish-prabhu/">Anish Prabhu</a> from Google XR as a part
                         of my student research internship.
+                        Before my PhD, I was a student at Indian Institute of Information Technology Madras, where I
+                        worked with <a href="https://www.ee.iitm.ac.in/kmitra/">Prof. Kaushik Mitra</a> in <a
+                            href="https://www.ee.iitm.ac.in/comp_photolab/">Computational Imaging Lab</a>.
                     </p>
                     <p>
-                        My research interest lies at the intersection of Computer vision and Computer Graphics.
-                        I am currently exploring the intersection of <a
-                            href="https://hwjiang1510.github.io/RayZer/">geometry-free</a> and <a
-                            href="https://qitaozhao.github.io/E-RayZer">geometry-guided</a> foundational
+                        My research interests lie at the intersection of 3D computer vision and foundational model training.
+                        I am currently exploring the intersection of geometry-free (direct pixel prediction) and geometry-guided (explicit 3D structure, i.e., splats, pointmaps) for foundational
                         3D models and their applications in spatial understanding.
                     </p>
                 </div>
@@ -183,7 +150,8 @@
     <section id="publications">
         <div class="container">
             <div class="section-wrapper">
-                <div class="section-title">Publications</div>
+                <div class="section-title">Selected Publications</div>
+                <p><a href="publications.html">Click here</a> for an exhaustive list of all publications.</p>
                 <div class="section-content">
                     <div id="publications-container">
                         <!-- Dynamic Content -->
@@ -214,6 +182,7 @@
     <div id="toast">Email address copied!</div>
 
     <script src="data/publications.js"></script>
+    <script src="scripts/render-publications.js"></script>
     <script src="data/talks.js"></script>
     <script>
         // Data Rendering Engine
@@ -221,7 +190,9 @@
             try {
                 // Use global variables from included scripts
                 if (typeof publicationsData !== 'undefined' && typeof talksData !== 'undefined') {
-                    renderPublications(publicationsData);
+                    const selectedPubs = publicationsData.filter(pub => pub.selected);
+                    selectedPubs.sort((a, b) => Number(b.id === 'powerfoam') - Number(a.id === 'powerfoam'));
+                    renderPublications(selectedPubs, { highlight: false });
                     renderTalks(talksData);
                     initScrollSpy();
                 } else {
@@ -230,55 +201,6 @@
             } catch (error) {
                 console.error("Error loading data:", error);
             }
-        }
-
-        function renderPublications(pubs) {
-            const container = document.getElementById('publications-container');
-            container.innerHTML = pubs.map(pub => {
-                const mediaHTML = pub.media && pub.media.src ? (pub.media.type === 'video'
-                    ? `<video src="${pub.media.src}" autoplay muted loop playsinline></video>`
-                    : `<img src="${pub.media.src}" alt="Paper thumbnail">`) : `<div style="width:200px;height:120px;background:#f5f5f5;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#888;box-shadow: 0 2px 8px rgba(0,0,0,0.1);">Image Pending</div>`;
-
-                const badgesHTML = (pub.badges || []).map(badge =>
-                    `<span class="pub-badge">${badge.text.includes('Highlight') ? '⭐ ' : ''}${badge.text}</span>`
-                ).join(' ');
-
-                // Re-construct authors HTML if not provided directly
-                const authorsHTML = pub.authors.map(author => {
-                    if (author.includes("Shrisudhan Govindarajan")) {
-                        return `<a class="author me" href="https://shrisudhan.github.io" target="_blank">${author}</a>`;
-                    }
-                    // Add other author links if available in data, otherwise just text
-                    return `<span class="author">${author}</span>`;
-                }).join(', ');
-
-                const linksHTML = pub.links.map(link =>
-                    `<a href="${link.url}" class="pub-link">${link.label}</a>`
-                ).join('\n');
-
-                const abstractHTML = pub.abstract ? `<p class="pub-abstract">${pub.abstract}</p>` : '';
-
-                return `
-                    <div class="publication ${pub.highlightOnIndex ? 'highlighted-publication' : ''}">
-                        ${mediaHTML}
-                        <div class="pub-info">
-                            <p><strong><a href="${pub.links[0]?.url || '#'}">${pub.title}</a></strong><br>
-                                ${authorsHTML}<br>
-                                <span class="conference">${pub.venue} &middot; ${pub.year} &middot; ${pub.location}</span>
-                                ${badgesHTML}<br>
-                            </p>
-                            ${abstractHTML}
-                            <div class="pub-links">
-                                ${linksHTML}
-                                <details class="pub-link">
-                                    <summary>Cite</summary>
-                                    <pre>${pub.bibtex}</pre>
-                                </details>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
         }
 
         function renderTalks(talks) {

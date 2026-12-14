@@ -1,5 +1,157 @@
 const publicationsData = [
     {
+        "id": "gazer",
+        "title": "Gazer: Generating Coherent Multiview Videos around a Shared 360° Context",
+        "authors": [
+            "Lily Goli",
+            "Aryan Mikaeili",
+            "Kacper Kazaniecki",
+            "Gabriel",
+            "Daniel Rebain",
+            "Shrisudhan Govindarajan",
+            "Andrea Tagliasacchi"
+        ],
+        "venue": "Under Review",
+        "year": "2026",
+        "location": "",
+        "links": [],
+        "abstract": "Jointly generates a low-resolution 360° video and synchronized high-resolution camera-rig views. A shared panorama routes attention with cost linear in the number of views, enabling coherent, trajectory-controlled multi-view video generation with optional first-frame or video conditioning.",
+        "highlightOnIndex": false,
+        "selected": false
+    },
+    {
+        "id": "powercar",
+        "media": {
+            "type": "image",
+            "src": "pub_thumbnails/powercar.gif"
+        },
+        "title": "PowerCAR: Power Diagrams for Convex Approximate Reconstruction",
+        "authors": [
+            "Aditya Vora*",
+            "Max Vernikovskiy*",
+            "Guangda Ji",
+            "Andrea Tagliasacchi",
+            "Shrisudhan Govindarajan",
+            "Hao (Richard) Zhang"
+        ],
+        "venue": "Under Review",
+        "year": "2026",
+        "location": "",
+        "links": [
+            { "label": "Project page", "url": "https://power-car.github.io/" }
+        ],
+        "abstract": "Learning-based convex approximate reconstruction using power diagrams to represent 3D shapes as non-overlapping convex pieces, with an extension to approximate convex decomposition.",
+        "highlightOnIndex": false,
+        "selected": true
+    },
+    {
+        "id": "jade",
+        "media": {
+            "type": "video",
+            "src": "pub_thumbnails/jade.mp4"
+        },
+        "title": "JADE: Translucency Needs a Medium",
+        "authors": [
+            "Guillermo Figueroa-Araneda*",
+            "Hector Andrade-Loarca*",
+            "Shrisudhan Govindarajan",
+            "Manny Ko",
+            "Andrea Tagliasacchi",
+            "Daniel Cremers"
+        ],
+        "venue": "Under Review",
+        "year": "2026",
+        "location": "",
+        "links": [
+            { "label": "Project page", "url": "https://hectorandrade.xyz/jade/" },
+            { "label": "Arxiv", "url": "https://arxiv.org/abs/2611.39801" }
+        ],
+        "abstract": "Editable subsurface scattering by simulating light transport through a scattering medium in a Radiant Foam.",
+        "bibtex": "@article{figueroa2026jade,\nauthor = {Figueroa-Araneda, Guillermo and Andrade-Loarca, Hector and Govindarajan, Shrisudhan and Ko, Manny and Tagliasacchi, Andrea and Cremers, Daniel},\ntitle = {JADE: Translucency Needs a Medium -- Editable Subsurface Scattering on Radiant Foam},\njournal = {arXiv preprint arXiv:2611.39801},\nyear = {2026},\n}",
+        "highlightOnIndex": false,
+        "selected": false
+    },
+    {
+        "id": "spaghettisplatting",
+        "media": {
+            "type": "video",
+            "src": "pub_thumbnails/spaghetti.mp4"
+        },
+        "title": "Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution",
+        "authors": [
+            "George Shramko",
+            "Shrisudhan Govindarajan",
+            "Rudy Lam",
+            "Yizheng Xie",
+            "Daniel Rebain",
+            "David B. Lindell",
+            "Andrea Tagliasacchi"
+        ],
+        "venue": "Under Review",
+        "year": "2026",
+        "location": "",
+        "links": [
+            { "label": "Project page", "url": "https://spaghetti-splatting.github.io/" },
+            { "label": "Arxiv", "url": "https://arxiv.org/abs/2611.12716" },
+            { "label": "Code", "url": "https://github.com/theialab/spaghetti-splatting" }
+        ],
+        "abstract": "Learns curvilinear primitives from images by volume-rendering polyline segments; a strict superset of 3D Gaussian Splatting.",
+        "bibtex": "@article{shramko2026spaghetti,\nauthor = {Shramko, George and Govindarajan, Shrisudhan and Lam, Rudy and Xie, Yizheng and Rebain, Daniel and Lindell, David B. and Tagliasacchi, Andrea},\ntitle = {Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution},\njournal = {arXiv preprint arXiv:2611.12716},\nyear = {2026},\n}",
+        "highlightOnIndex": false,
+        "selected": false
+    },
+    {
+        "id": "switchsplat",
+        "media": {
+            "type": "video",
+            "src": "pub_thumbnails/switchsplat.mp4"
+        },
+        "title": "SwitchSplat: Learning Discrete Object States from Casually Captured Scenes",
+        "authors": [
+            "Yizheng Xie",
+            "Yalda Foroutan",
+            "George Shramko",
+            "Daniel Rebain",
+            "Shrisudhan Govindarajan*",
+            "Andrea Tagliasacchi*"
+        ],
+        "venue": "SIGGRAPH Asia",
+        "year": "2026",
+        "location": "",
+        "links": [
+            { "label": "Project page", "url": "https://switchsplat.github.io" },
+            { "label": "Arxiv", "url": "https://arxiv.org/abs/2610.24812" },
+            { "label": "Code", "url": "https://github.com/theialab/switchsplat" }
+        ],
+        "abstract": "Gaussian Splatting with a shared static base and per-object slots for switchable on/off object states.",
+        "bibtex": "@inproceedings{xie2026switchsplat,\nauthor = {Xie, Yizheng and Foroutan, Yalda and Shramko, George and Rebain, Daniel and Govindarajan, Shrisudhan and Tagliasacchi, Andrea},\ntitle = {SwitchSplat: Learning Discrete Object States from Casually Captured Scenes},\nbooktitle = {SIGGRAPH Asia 2026 Conference Papers},\nyear = {2026},\n}",
+        "highlightOnIndex": false,
+        "selected": true
+    },
+    {
+        "id": "voroduce",
+        "title": "VoroDuce: Parallel 3D Voronoi Simplification with Volume-Aware Edge Collapse",
+        "authors": [
+            "Felix Windisch",
+            "Lukas Radl",
+            "Thomas Köhler",
+            "Shrisudhan Govindarajan",
+            "Marcel Pur",
+            "Andrea Tagliasacchi",
+            "Markus Steinberger"
+        ],
+        "venue": "Under Review",
+        "year": "2026",
+        "location": "",
+        "links": [
+            { "label": "Arxiv", "url": "https://arxiv.org/abs/2610.21811" }
+        ],
+        "abstract": "Massively parallel GPU simplification of 3D Voronoi models via volume-aware edge collapse on the dual Delaunay tetrahedralization.",
+        "bibtex": "@article{windisch2026voroduce,\nauthor = {Windisch, Felix and Radl, Lukas and K{\\\"o}hler, Thomas and Govindarajan, Shrisudhan and Pur, Marcel and Tagliasacchi, Andrea and Steinberger, Markus},\ntitle = {VoroDuce: Massively Parallel 3D Voronoi Simplification with Volume-Aware Edge Collapse},\njournal = {arXiv preprint arXiv:2610.21811},\nyear = {2026},\n}",
+        "highlightOnIndex": false,
+        "selected": false
+    },
+    {
         "id": "powerfoam",
         "title": "Power Foam: Unifying Real-Time Differentiable Ray Tracing and Rasterization",
         "authors": [
@@ -10,7 +162,7 @@ const publicationsData = [
             "Anish Prabhu",
             "Andrea Tagliasacchi"
         ],
-        "venue": "arXiv",
+        "venue": "Under Review",
         "year": "2026",
         "location": "",
         "media": {
@@ -246,6 +398,6 @@ const publicationsData = [
         "abstract": "Reconstructs high-fidelity light field video from a single monocular video stream using self-supervision.",
         "bibtex": "@article{govindarajan2022monolf,\nauthor = {Govindarajan, Shrisudhan and Shedligeri, Prasan and Sarah and Mitra, Kaushik},\ntitle = {Synthesizing Light Field Video from Monocular Video},\nbooktitle = {European Conference on Computer Vision (ECCV) },\nyear = {2022},\n}",
         "highlightOnIndex": false,
-        "selected": false
+        "selected": true
     }
 ];

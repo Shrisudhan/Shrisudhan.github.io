@@ -114,7 +114,7 @@
         }
 
         section {
-            margin-bottom: 30px;
+            margin-bottom: 20px;
         }
 
         h2 {
@@ -122,7 +122,7 @@
             font-weight: 700;
             font-size: 1.4rem;
             color: #333;
-            margin: 0 0 15px 0;
+            margin: 0 0 10px 0;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -136,10 +136,38 @@
         }
 
         .entry {
-            margin-bottom: 22px;
+            margin-bottom: 10px;
             position: relative;
             padding: 2px 0;
             transition: all 0.3s ease;
+        }
+
+        .research-layout {
+            display: flow-root;
+        }
+
+        .research-layout ul {
+            margin-top: 0;
+            padding-left: 16px;
+        }
+
+        .research-layout li {
+            margin-bottom: 6px;
+        }
+
+        .research-preview {
+            float: right;
+            width: 38%;
+            height: auto;
+            margin: 0 0 12px 18px;
+        }
+
+        @media screen and (max-width: 600px) {
+            .research-preview {
+                float: none;
+                width: 100%;
+                margin: 0 0 12px;
+            }
         }
 
         /* Timeline Aesthetic */
@@ -148,7 +176,7 @@
             position: absolute;
             left: -24px;
             top: 25px;
-            bottom: -25px;
+            bottom: -13px;
             width: 1px;
             background: #eee;
             z-index: 0;
@@ -303,16 +331,24 @@
 
         /* Publications Styling */
         .pub-entry {
-            margin-bottom: 15px;
+            display: grid;
+            grid-template-columns: minmax(0, 8fr) minmax(0, 2fr);
+            column-gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .entry:last-child,
+        .pub-entry:last-child {
+            margin-bottom: 0;
         }
 
         .pub-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
+            display: contents;
         }
 
         .pub-title {
+            grid-column: 1;
+            grid-row: 1;
             font-weight: 700;
             color: var(--accent-neutral);
             font-size: 0.95rem;
@@ -325,13 +361,18 @@
         }
 
         .pub-meta {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            align-self: start;
+            justify-self: end;
+            width: 200%;
             text-align: right;
             font-size: 0.8rem;
-            margin-left: 20px;
         }
 
         .pub-badge {
             display: inline-flex;
+            white-space: nowrap;
             align-items: center;
             gap: 4px;
             padding: 2px 10px;
@@ -357,6 +398,8 @@
         }
 
         .pub-authors {
+            grid-column: 1;
+            grid-row: 2;
             font-size: 0.75rem;
             text-transform: uppercase;
             font-weight: 400;
@@ -371,6 +414,7 @@
         }
 
         .pub-links {
+            display: block;
             text-align: right;
             font-size: 0.75rem;
             font-style: italic;
@@ -425,10 +469,26 @@
             cursor: pointer;
             font-weight: 700;
             font-family: var(--font-main);
+            font-size: 0.8rem;
+            text-decoration: none;
             z-index: 100;
         }
 
         @media print {
+            #publications {
+                break-before: page;
+            }
+
+            #achievements .achievement-row {
+                padding-top: 1px;
+                padding-bottom: 1px;
+            }
+
+            #work-experience .entry,
+            #teaching .entry {
+                margin-bottom: 4px;
+            }
+
             @page {
                 margin: 15mm;
             }
@@ -441,7 +501,7 @@
 
             h2 {
                 break-after: avoid;
-                margin-top: 5mm;
+                margin-top: 3mm;
             }
 
             .entry,
@@ -623,7 +683,6 @@
 
 <body>
     <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> SITE</a>
-    <button onclick="window.print()" class="download-btn"><i class="fas fa-print"></i> DOWNLOAD PDF</button>
 
     <div class="cv-container">
         <div class="cv-header-prefix">CV</div>
@@ -653,10 +712,28 @@
             </div>
         </section>
 
-        <section id="achievements">
-            <h2>Achievements</h2>
-            <div id="achievements-container">
-                <!-- Dynamic Content -->
+        <section id="highlighted-research">
+            <h2>Highlighted Research Project</h2>
+            <div class="entry">
+                <div class="entry-header">
+                    <div class="entry-title">Wayve Synthetic View</div>
+                </div>
+                <div class="research-layout">
+                <img class="research-preview" src="pub_thumbnails/wayve_synthetic_view_first_frame.png"
+                    alt="Three forward-facing source cameras above the generated synthetic camera view">
+                <ul>
+                    <li>Developed Wayve Synthetic View, similar to Tesla Reality View: a <strong>1.5B-parameter
+                        pixel-space (no VAE) autoregressive generative model</strong> for joint RGB and depth video generation.</li>
+                    <li>Trained on <strong>200,000 hours of real and synthetic video</strong> with LiDAR,
+                        synthetic, and foundation-model depth supervision; post-trained conditioning to ego cameras via
+                        <strong>token-space reprojection</strong>.</li>
+                    <li>Jointly trained a <strong>100M-parameter model</strong> to supply rollout-like history
+                        and enable inference-time <strong>autoguidance</strong>.</li>
+                    <li>Distilling to <strong>one-step generation</strong> in causal-forcing style rollout with SDS and
+                        V-JEPA 2.1 adversarial/perceptual losses.</li>
+                    <!-- <li>Wayve is targetting <strong>Uber Robotaxi</strong> deployment by <strong>mid-April, 2027</strong>.</li> -->
+                </ul>
+                </div>
             </div>
         </section>
 
@@ -664,6 +741,13 @@
             <h2>Publications</h2>
 
             <div id="publications-container">
+                <!-- Dynamic Content -->
+            </div>
+        </section>
+
+        <section id="achievements">
+            <h2>Achievements</h2>
+            <div id="achievements-container">
                 <!-- Dynamic Content -->
             </div>
         </section>
@@ -683,7 +767,7 @@
         </section>
 
         <section id="talks">
-            <h2>Invited Talks</h2>
+            <h2>Talks &amp; Tutorials</h2>
             <div id="talks-container">
                 <!-- Dynamic Content -->
             </div>
@@ -820,10 +904,10 @@
                             <span class="pub-meta">
                                 ${badgesHTML}
                                 <span class="pub-venue">${pub.venue}, ${pub.year}</span>
+                                ${linksHTML ? `<span class="pub-links">${linksHTML}</span>` : ''}
                             </span>
                         </div>
                         <div class="pub-authors">${authorsHTML}</div>
-                        ${linksHTML ? `<div class="pub-links">${linksHTML}</div>` : ''}
                     </div>
                 `;
             }).join('');
@@ -832,7 +916,7 @@
         function renderTalks(data) {
             const container = document.getElementById('talks-container');
             container.innerHTML = data
-                .filter(talk => talk.isInvited)
+                .filter(talk => talk.isInvited || talk.showOnCV)
                 .map(talk => `
                     <div class="achievement-row">
                         <span class="achievement-year">${talk.year}</span>
@@ -847,7 +931,7 @@
             container.innerHTML = data.map(ref => `
                 <div class="entry">
                     <div class="entry-header">
-                        <span class="entry-title">${ref.name}</span>
+                        <span class="entry-title">${ref.url ? `<a href="${ref.url}" style="color: inherit; text-decoration: none;">${ref.name}</a>` : ref.name}</span>
                         <span class="entry-location">${ref.location}</span>
                     </div>
                     <div class="entry-subtitle-row">

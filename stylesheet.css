@@ -1,3 +1,53 @@
+/* Shared publication cards */
+.pub-media-placeholder {
+  width: 200px;
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #f5f5f5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode .pub-media-placeholder {
+  background: #303134;
+}
+
+.publication {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 2rem !important;
+}
+
+.publication:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  background-color: rgba(0, 0, 0, 0.01);
+}
+
+body.dark-mode .publication:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.pub-abstract {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 6px 0;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+body.dark-mode .pub-abstract {
+  color: #aaa;
+}
+
+@media (max-width: 768px) {
+  .navbar .container { flex-wrap: wrap; }
+  .navbar nav { order: 3; width: 100%; }
+  .nav-links { flex-wrap: wrap; padding-left: 0; gap: 0.75rem; }
+}
+
 /* Dark / Light Mode */
 body.dark-mode {
   background-color: #202124;
@@ -485,7 +535,8 @@ body.dark-mode .talk-info .conference {
   }
 
   .publication img,
-  .publication video {
+  .publication video,
+  .publication .pub-media-placeholder {
     width: 100%;
     max-width: 300px;
     height: auto;
